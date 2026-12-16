@@ -1,0 +1,20 @@
+{
+  "appearance": {
+    "theme": "Github Dark Colorblind"
+  },
+  "browser": {
+    "openLinksInCmuxBrowser": false,
+    "enabled": false
+  },
+  "app": {
+    "showMenuBarIcon": false,
+    "warnBeforeQuitShortcut": false
+  },
+  "notifications": {
+    "sound": "Frog",
+    "sounds": {
+      "volume": 0.5
+    }
+  }
+
+}

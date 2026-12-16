@@ -1,4 +1,6 @@
 # Available commands: https://nikitabobko.github.io/AeroSpace/commands
+config-version = 2
+persistent-workspaces = ['w', 't', 'b', 'c', 'p', 'n', 'o', 'd', 'z', 'l', '3']
 after-login-command = []
 
 # Run Sketchybar together with AeroSpace
@@ -94,17 +96,9 @@ alt-m = 'workspace n'
 alt-o = 'workspace o'
 alt-d = 'workspace d'
 alt-z = 'workspace z'
+alt-l = 'workspace l'
 alt-3 = 'workspace 3'
-alt-h = 'focus left'
-alt-j = 'focus down'
-alt-k = 'focus up'
-alt-l = 'focus right'
 
-
-alt-shift-cmd-ctrl-h = 'move left'
-alt-shift-cmd-ctrl-j = 'move down'
-alt-shift-cmd-ctrl-k = 'move up'
-alt-shift-cmd-ctrl-l = 'move right'
 
 alt-f = 'layout floating tiling'
 
@@ -117,6 +111,7 @@ alt-shift-ctrl-cmd-o = 'move-node-to-workspace o'
 alt-shift-ctrl-cmd-n = 'move-node-to-workspace n'
 alt-shift-ctrl-cmd-m = 'move-node-to-workspace m'
 alt-shift-ctrl-cmd-z = 'move-node-to-workspace z'
+alt-shift-ctrl-cmd-l = 'move-node-to-workspace l'
 alt-shift-ctrl-cmd-3 = 'move-node-to-workspace 3'
 
 
@@ -141,10 +136,6 @@ backspace = ['close-all-windows-but-current', 'mode main']
 
 [[on-window-detected]]
 if.app-id = 'com.tinyspeck.slackmacgap'
-run = 'move-node-to-workspace w'
-
-[[on-window-detected]]
-if.app-id = 'com.linear'
 run = 'move-node-to-workspace w'
 
 [[on-window-detected]]
@@ -186,6 +177,10 @@ run = 'move-node-to-workspace n'
 [[on-window-detected]]
 if.app-id = 'com.apple.mail'
 run = 'move-node-to-workspace m'
+
+[[on-window-detected]]
+if.app-id = 'com.linear'
+run = 'move-node-to-workspace l'
 
 [[on-window-detected]]
 if.app-id = 'notion.mail.id'

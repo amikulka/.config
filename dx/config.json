@@ -1,0 +1,10 @@
+{
+  "webBaseUrl": "https://app.getdx.com",
+  "apiBaseUrl": "https://api.getdx.com",
+  "currentVersionCache": {
+    "updatedAt": "2026-12-14T17:15:45.405Z",
+    "contents": {
+      "cli": "0.15.0"
+    }
+  }
+}

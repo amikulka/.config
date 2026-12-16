@@ -1,0 +1,6 @@
+{
+  "before": "{}\n",
+  "dropped": {},
+  "kept": {},
+  "note": "cmux dropped these stored copies of defaults once, so each key follows its default again. To keep one, set it again in Settings or copy it back from `before`."
+}

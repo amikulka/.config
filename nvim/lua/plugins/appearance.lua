@@ -80,6 +80,7 @@ return {
       vim.cmd.hi 'BlinkCmpMenuSelection guibg=#3e4255 gui=bold'
       vim.cmd.hi 'BlinkCmpMenuBorder guifg=#3e4255'
       vim.cmd.hi 'BlinkCmpLabelMatch guifg=#fcf75e gui=bold'
+      vim.cmd.hi 'FzfLuaFzfMatch guifg=#e69f00 gui=bold'
       vim.cmd.hi 'BlinkCmpLabel guifg=#c5d1f1'
       vim.cmd.hi 'BlinkCmpMenu guibg=#141620'
     end,

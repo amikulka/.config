@@ -9,6 +9,11 @@ return {
 
     fzf.setup {
       'default',
+      fzf_colors = {
+        true,
+        ['hl'] = { 'fg', 'FzfLuaFzfMatch', 'bold', 'reverse' },
+        ['hl+'] = { 'fg', 'FzfLuaFzfMatch', 'bold', 'reverse' },
+      },
       winopts = {
         height = 0.85,
         width = 0.85,
@@ -23,10 +28,13 @@ return {
       files = {
         cwd_prompt = false,
         prompt = 'Files❯ ',
+        formatter = false,
       },
       grep = {
         prompt = 'Grep❯ ',
         no_header_i = true,
+        rg_opts = '--column --line-number --no-heading --color=always --smart-case --max-columns=4096 '
+          .. '--colors=match:fg:0x0e,0x0f,0x16 --colors=match:bg:0xe6,0x9f,0x00 --colors=match:style:bold -e',
         actions = {
           ['ctrl-g'] = false,
         },

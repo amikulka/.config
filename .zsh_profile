@@ -25,6 +25,40 @@ makes() {
         return $exit_code
 }
 
+typeset -A CMUX_WORKSPACES=(
+        config      "$HOME/.config|#3E4B5E"
+        home        "$HOME|#37474F"
+        code        "$HOME/code|#B8860B"
+        downloads   "$HOME/Downloads|#AD1457"
+        claude      "$HOME/.claude|#6A1B9A"
+        january     "$HOME/code/january|#1565C0"
+        AgentPortal "$HOME/code/january/frontend/AgentPortal|#006B6B"
+        debtsy      "$HOME/code/january/src/apps/debtsy|#196F3D"
+        terraform   "$HOME/code/terraform|#4527A0"
+        dbt         "$HOME/code/dbt|#D84315"
+)
+
+# Focus the named cmux workspace, or create it with its preset cwd and color.
+cws() {
+        local name=$1 preset=${CMUX_WORKSPACES[$1]}
+        if [[ -z $preset ]]; then
+                print -u2 "usage: cws <${(j:|:)${(@ok)CMUX_WORKSPACES}}>"
+                return 1
+        fi
+
+        local existing=$(cmux --json workspace list --name "$name")
+        local id=${${existing#*\"id\":\"}%%\"*}
+        if [[ $existing != "[]" ]]; then
+                cmux workspace "$id" focus --quiet
+                return
+        fi
+
+        local created=$(cmux --json workspace create --name "$name" --cwd "${preset%%|*}" --focus) || return
+        id=${${created#*\"workspace_id\":\"}%%\"*}
+        cmux workspace "$id" update --color "${preset#*|}" --quiet
+}
+compdef "_values workspace ${(k)CMUX_WORKSPACES}" cws
+
 bindkey -s '^F' 'zellij\n'
 
 #Aliases
@@ -43,6 +77,7 @@ alias gopy='cd ~/code/january/src/apps/debtsy'
 alias web='cd ~/code/january/frontend'
 alias ap='cd ~/code/january/frontend/AgentPortal'
 alias activate='source /Users/aaronmikulka/code/january/src/.venv/bin/activate'
+alias aws.sh='~/code/january/aws.sh'
 
 
 alias conf='cd ~/.config'
@@ -55,7 +90,6 @@ alias gpo='git push origin $(git rev-parse --abbrev-ref HEAD)'
 
 alias claude='claude --system-prompt="$(serena prompts print-cc-system-prompt-override)"'
 
-eval "$(zoxide init zsh)"
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm

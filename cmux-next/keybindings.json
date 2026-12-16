@@ -1,0 +1,21 @@
+[
+  { "key": "ctrl+f", "command": "goToWorkspace" },
+  { "key": "ctrl+p", "command": "commandPalette", "when": "!paletteOpen && !listFocus && !diffViewerFocused" },
+  { "key": "ctrl+b c", "command": "newSurface" },
+  { "key": "ctrl+b n", "command": "nextSurface" },
+  { "key": "ctrl+b p", "command": "prevSurface" },
+  { "key": "ctrl+b ,", "command": "renameTab" },
+  { "key": "ctrl+b x", "command": "closeTab" },
+  { "key": "ctrl+b shift+5", "command": "splitRight" },
+  { "key": "ctrl+b shift+'", "command": "splitDown" },
+  { "key": "ctrl+b h", "command": "focusLeft" },
+  { "key": "ctrl+b j", "command": "focusDown" },
+  { "key": "ctrl+b k", "command": "focusUp" },
+  { "key": "ctrl+b l", "command": "focusRight" },
+  { "key": "ctrl+b z", "command": "toggleSplitZoom" },
+  { "key": "ctrl+b [", "command": "toggleTerminalCopyMode" },
+  { "key": "ctrl+b s", "command": "goToWorkspace" },
+  { "key": "ctrl+b shift+4", "command": "renameWorkspace" },
+  { "key": "ctrl+b shift+0", "command": "nextSidebarTab" },
+  { "key": "ctrl+b shift+9", "command": "prevSidebarTab" }
+]
