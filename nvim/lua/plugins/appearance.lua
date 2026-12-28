@@ -75,7 +75,7 @@ return {
         },
       }
 
-      vim.cmd.colorscheme 'catppuccin'
+      vim.cmd.colorscheme 'catppuccin-nvim'
       vim.cmd.hi 'Comment gui=none'
       vim.cmd.hi 'BlinkCmpMenuSelection guibg=#3e4255 gui=bold'
       vim.cmd.hi 'BlinkCmpMenuBorder guifg=#3e4255'

@@ -3,7 +3,7 @@
 -- │ KEY BINDINGS:                                           │
 -- │   • <leader>l - Manual lint trigger                     │
 -- │ AUTO-LINT: On save, insert leave, and buffer enter     │
--- │ DEPENDENCIES: ruff, markdownlint (auto-installed)      │
+-- │ DEPENDENCIES: markdownlint (Python uses the ruff LSP)  │
 -- ╰─────────────────────────────────────────────────────────╯
 
 return {
@@ -14,7 +14,6 @@ return {
       local lint = require 'lint'
       lint.linters_by_ft = {
         markdown = { 'markdownlint' },
-        python = { 'ruff' },
       }
 
       -- To allow other plugins to add linters to require('lint').linters_by_ft,

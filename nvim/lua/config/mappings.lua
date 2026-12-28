@@ -23,7 +23,9 @@ vim.keymap.set('x', '<leader>p', [["_dP]], { desc = 'Paste without overwriting c
 -- Note: C-c mapping removed to avoid conflicts with avante.nvim dismiss suggestion
 
 vim.keymap.set('n', 'Q', '<nop>') -- disable Ex mode
-vim.keymap.set('n', '<leader>=', vim.lsp.buf.format, { desc = 'Format buffer' })
+vim.keymap.set('n', '<leader>=', function()
+  require('conform').format { lsp_format = 'fallback' }
+end, { desc = 'Format buffer' })
 
 -- replace word under cursor
 vim.keymap.set('n', '<leader>rw', [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = '[R]eplace [W]ord' })
@@ -42,10 +44,13 @@ vim.keymap.set('n', '<leader>Y', [["+Y]], { desc = 'Yank to system clipboard' })
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>') -- clear search highlights with <Esc>
 
 -- Diagnostic keymaps
+local function open_diagnostic_float(_, bufnr)
+  vim.diagnostic.open_float { bufnr = bufnr, scope = 'cursor', focus = false }
+end
 vim.keymap.set('n', '[d', function()
-  vim.diagnostic.jump { count = -1, float = true }
+  vim.diagnostic.jump { count = -1, on_jump = open_diagnostic_float }
 end, { desc = 'Go to previous [D]iagnostic message' })
 vim.keymap.set('n', ']d', function()
-  vim.diagnostic.jump { count = 1, float = true }
+  vim.diagnostic.jump { count = 1, on_jump = open_diagnostic_float }
 end, { desc = 'Go to next [D]iagnostic message' })
 vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, { desc = 'Show diagnostic [E]rror messages' })

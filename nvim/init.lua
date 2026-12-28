@@ -27,6 +27,7 @@ require('lazy').setup {
   spec = {
     { import = 'plugins' },
   },
+  rocks = { enabled = false },
   change_detection = {
     enabled = true,
     notify = false,

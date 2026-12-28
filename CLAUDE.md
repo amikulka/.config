@@ -8,46 +8,45 @@ This is a personal dotfiles repository containing configuration files for variou
 
 ## Repository Structure
 
-The repository is organized as follows:
+- `nvim/` - Neovim configuration (see below)
+- `zsh/`, `.zsh_profile`, `starship`, `tmux/`, `zellij/`, `ghostty/`, `cmux-next/` - Shell and terminal
+- `aerospace/`, `sketchybar/` - Window management and menu bar
+- `git/`, `.gitignore_global` - Git
 
-- `nvim/` - Neovim configuration based on kickstart.nvim
-  - `lua/03_22_25/` - Current active configuration directory
-    - `config/` - Core configuration files (options, mappings, autocommands)
-    - `plugins/` - Plugin configurations using lazy.nvim
-    - `components/` - Custom components and utilities
-  - `lua/custom/` - Alternative/backup configuration
-  - `lua/kickstart/` - Base kickstart.nvim files
-- `raycast/` - Raycast extensions and configurations
-- Various dotfiles (`.gitignore_global`, `.zsh_profile`, etc.)
+Many other directories here are app-generated and untracked. Check `git ls-files` before assuming something is part of the dotfiles.
 
-## Neovim Configuration Architecture
+## Neovim Configuration
 
-The Neovim setup uses a modular architecture with lazy.nvim as the plugin manager:
+Requires Neovim 0.12+ (the nvim-treesitter `main` branch needs it).
 
-1. **Entry Point**: `init.lua` loads the main configuration from `03_22_25/`
-2. **Core Setup**: `lua/03_22_25/init.lua` sets up lazy.nvim and loads plugins
-3. **Plugin Management**: All plugins are configured in `lua/03_22_25/plugins/` with individual files per plugin/feature
-4. **Configuration**: Base vim options, mappings, and autocommands are in `lua/03_22_25/config/`
+- `nvim/init.lua` - Loads `config/`, bootstraps lazy.nvim, imports every file in `lua/plugins/`
+- `nvim/lua/config/` - `options.lua`, `mappings.lua`, `autocommands.lua`
+- `nvim/lua/plugins/` - One file per plugin or feature
 
-## Key Plugin Categories
+### Plugin Files
 
-- **LSP & Development**: `lsp.lua`, `code_companion.lua`, `copilot.lua`
-- **UI/UX**: `appearance.lua`, `lualine.lua`, `telescope.lua`
-- **Git Integration**: `git.lua`, `lazygit.lua` (in custom/)
-- **Code Quality**: `lint.lua`, `conform.lua`, `treesitter.lua`
-- **Navigation**: `harpoon.lua`, `telescope.lua`, `whichkey.lua`
-- **Terminal**: `fterm.lua`
+- **LSP & completion**: `lsp.lua` (`vim.lsp.config` + Mason), `blink.lua`
+- **Formatting & linting**: `conform.lua`, `lint.lua`
+- **Syntax**: `treesitter.lua`
+- **Search & navigation**: `fzf-lua.lua` (the picker; Telescope is not used), `harpoon.lua`, `trouble.lua`, `todo_comments.lua`
+- **Editing & files**: `mini.lua` (surround, comment, ai, files, diff)
+- **Git**: `git.lua` (lazygit, git-blame)
+- **AI**: `avante.lua` (Claude Code over ACP)
+- **UI**: `appearance.lua`, `lualine.lua`, `whichkey.lua`
 
-## Development Workflow
+### Conventions
 
-- Configuration follows the kickstart.nvim pattern but is heavily customized
-- The `03_22_25/` directory represents the active configuration snapshot
-- Plugin configurations are self-contained in individual files
-- Custom components like `code_companion_lualine.lua` extend base functionality
+- `whichkey.lua` lists keymap descriptions separately from where the keys are defined. Update both when changing a mapping.
+- Mason servers are enabled automatically. `pyright` is excluded because `basedpyright` replaces it.
+- Python linting comes from the ruff LSP, not nvim-lint.
+- Format Lua with stylua (`nvim/.stylua.toml`); Mason installs it at `~/.local/share/nvim/mason/bin/stylua`.
+- `nvim/lazy-lock.json` is gitignored, so plugin versions are not tracked in this repository.
+
+### Verifying Changes
+
+There is no test suite. Start Neovim, check `:messages`, and run `:checkhealth`.
 
 ## Important Notes
 
 - This is a personal configuration repository, not a shared development project
-- No build/test commands are present as this is primarily configuration files
-- The configuration is designed for macOS development environment
-- Neovim plugins are managed through lazy.nvim with lazy-lock.json for reproducible installs
+- The configuration is designed for macOS

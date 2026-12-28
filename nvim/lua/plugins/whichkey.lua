@@ -21,8 +21,6 @@ return {
       { '<leader>ta_', hidden = true },
       { '<leader>s', group = '[S]earch' },
       { '<leader>s_', hidden = true },
-      { '<leader>sw', group = '[S]earch [W]orkspace' },
-      { '<leader>sw_', hidden = true },
       { '<leader>g', group = '[G]it' },
       { '<leader>g_', hidden = true },
       { '<leader>h', group = '[H]arpoon' },
@@ -81,7 +79,7 @@ return {
       { '<leader>s/', desc = '[S]earch in open files' },
 
       -- Search workspace (LSP)
-      { '<leader>sws', desc = '[S]earch [W]orkspace [S]ymbols' },
+      { '<leader>ss', desc = '[S]earch Workspace [S]ymbols' },
 
       -- Git
       { '<leader>gg', desc = 'Open Lazy[G]it' },
@@ -93,8 +91,8 @@ return {
       -- Quickfix / Trouble
       { '<leader>xx', desc = 'Diagnostics (Trouble)' },
       { '<leader>xX', desc = 'Buffer Diagnostics (Trouble)' },
-      { '<leader>xL', desc = '[L]ocation List (Trouble)' },
-      { '<leader>xQ', desc = '[Q]uickfix List (Trouble)' },
+      { '<leader>xl', desc = '[L]ocation List (Trouble)' },
+      { '<leader>xq', desc = '[Q]uickfix List (Trouble)' },
 
       -- File / comment
       { '<leader>/', desc = 'Comment line/selection' },
@@ -141,7 +139,7 @@ return {
 
       -- Ctrl combos (normal mode)
       { '<C-e>', desc = 'Harpoon: Quick Menu' },
-      { '<C-m>', desc = 'Harpoon: Select [1]' },
+      { '<leader>1', desc = 'Harpoon: Select [1]' },
       { '<C-,>', desc = 'Harpoon: Select [2]' },
       { '<C-.>', desc = 'Harpoon: Select [3]' },
       { '<C-/>', desc = 'Harpoon: Select [4]' },

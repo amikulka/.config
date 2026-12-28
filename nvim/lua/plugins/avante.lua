@@ -6,14 +6,15 @@ return {
     build = 'make',
     dependencies = {
       'nvim-treesitter/nvim-treesitter',
-      'stevearc/dressing.nvim',
       'nvim-lua/plenary.nvim',
       'MunifTanjim/nui.nvim',
+      { 'ColinKennedy/mega.cmdparse', dependencies = { 'ColinKennedy/mega.logging' } },
       'nvim-tree/nvim-web-devicons',
       {
         'MeanderingProgrammer/render-markdown.nvim',
         opts = {
-          file_types = { 'markdown', 'Avante' },
+          file_types = { 'markdown', 'markdown.Avante' },
+          latex = { enabled = false },
         },
         ft = { 'markdown', 'Avante' },
       },
@@ -37,7 +38,7 @@ return {
       acp_providers = {
         ['claude-code'] = {
           command = 'npx',
-          args = { '-y', '-g', '@zed-industries/claude-code-acp' },
+          args = { '-y', '@agentclientprotocol/claude-agent-acp' },
           env = {
             NODE_NO_WARNINGS = '1',
             ACP_PATH_TO_CLAUDE_CODE_EXECUTABLE = vim.fn.exepath('claude'),
@@ -89,7 +90,6 @@ return {
       hints = { enabled = true },
       windows = {
         position = 'right',
-        wrap = true,
         width = 30,
         sidebar_header = {
           align = 'center',
